@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Exclusiva - Márcia Sales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1A3A52;
+            --primary-gold: #D4AF37;
+            --accent-green: #2D5F6F;
+            --text-dark: #2C3E50;
+            --bg-light: #f1f5f9;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        
+        .container-main {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: var(--white);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            padding: 2.5rem 1.5rem;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), #B8860B);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .brand h1 { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            letter-spacing: -0.5px; 
+        }
+        
+        .brand p { 
+            opacity: 0.9; 
+            font-size: 0.9rem; 
+            margin-top: 5px;
+            font-weight: 300;
+        }
+        
+        .meta { 
+            text-align: right; 
+            font-size: 0.85rem; 
+            opacity: 0.85;
+        }
+        
+        .meta p {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        /* HEADER FIXO MOBILE */
+        .mobile-top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 58, 82, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .mobile-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .mobile-brand {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .btn-portfolio {
+            background: var(--primary-gold);
+            color: var(--primary-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-portfolio:hover {
+            background: #B8860B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* INTRODUÇÃO */
+        .intro { 
+            padding: 2.5rem 1.5rem 1.25rem 1.5rem; 
+        }
+        
+        .intro h2 { 
+            color: var(--primary-blue); 
+            margin-bottom: 1rem; 
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .intro p { 
+            margin-bottom: 1rem; 
+            text-align: justify;
+            font-weight: 400;
+        }
+        
+        .highlight-box {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--primary-gold);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .highlight-box strong { 
+            color: #92400e; 
+        }
+
+        /* PACOTES GRID */
+        .packages {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .packages {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* CARDS */
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            text-align: center;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .card-title {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-price {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0.75rem 0;
+        }
+        
+        .card-price span { 
+            font-size: 1rem; 
+            color: #64748b; 
+            font-weight: 500; 
+        }
+        
+        .card-body { 
+            padding: 1.5rem; 
+            flex-grow: 1; 
+        }
+        
+        ul.benefits { 
+            list-style: none; 
+            padding: 0;
+            margin: 0;
+        }
+        
+        ul.benefits li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        ul.benefits li::before {
+            content: '✓';
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* DESTAQUE PACOTE 2 */
+        .card.featured {
+            border: 2px solid var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            position: relative;
+            background: var(--white);
+            z-index: 10;
+        }
+        
+        @media (min-width: 768px) {
+            .card.featured {
+                transform: scale(1.02);
+            }
+        }
+        
+        .tag-rec {
+            background: var(--primary-gold);
+            color: var(--primary-blue);
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .new-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 5px;
+            text-transform: uppercase;
+        }
+
+        /* ANÁLISE DE VALOR */
+        .value-box {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1.25rem;
+        }
+        
+        .vb-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .vb-total {
+            border-top: 1px solid #cbd5e1;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .economy {
+            text-align: center;
+            color: #15803d;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* BOTOES */
+        .btn-custom {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover { 
+            background: #0f2a3d; 
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            background: var(--white);
+        }
+        
+        .btn-outline:hover { 
+            background: #f8fafc; 
+            border-color: #94a3b8;
+        }
+
+        /* TABELA COMPARATIVA */
+        .comparison-section { 
+            padding: 1.5rem; 
+        }
+        
+        .comparison-section h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .comp-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 1rem; 
+        }
+        
+        .comp-table th {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        
+        .comp-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+        
+        .center { 
+            text-align: center; 
+        }
+        
+        .check { 
+            color: var(--success); 
+            font-weight: 700; 
+        }
+        
+        .dash { 
+            color: #cbd5e1; 
+        }
+
+        /* RECOMENDAÇÃO */
+        .recommendation {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .recommendation h3 { 
+            margin-bottom: 1rem; 
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .recommendation p { 
+            font-size: 0.95rem; 
+            opacity: 0.95; 
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .mobile-top-header {
+                display: block;
+            }
+
+            .container-main {
+                margin-top: 4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .header-content { 
+                flex-direction: column; 
+                gap: 1rem; 
+            }
+            
+            .meta {
+                text-align: left;
+            }
+            
+            .intro, .comparison-section, .recommendation { 
+                padding: 1.25rem; 
+            }
+            
+            .card.featured { 
+                transform: none; 
+                margin-top: 1rem; 
+            }
+            
+            .packages {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER FIXO MOBILE -->
+<div class="mobile-top-header">
+    <div class="mobile-header-content">
+        <div class="mobile-brand">Despertar Voar</div>
+        <a href="https://a7motiondesign.vercel.app/" target="_blank" class="btn-portfolio">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            Portfólio
+        </a>
+    </div>
+</div>
+
+<div class="container-main">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="brand">
+                <h1>A7 MARKETING</h1>
+                <p>Estratégia de Marca & Posicionamento</p>
+            </div>
+            <div class="meta">
+                <p>PROPOSTA EXCLUSIVA</p>
+                <p>Para: <strong>Márcia Sales</strong></p>
+                <p>Data: 23/01/2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <div class="intro">
+        <h2>O Próximo Nível da Sua Marca</h2>
+        <p>Olá, Márcia. Após analisarmos seu perfil, identificamos um cenário claro: você tem <strong>autoridade de conteúdo</strong>, experiência sólida de coordenação e produtos validados (Desafios).</p>
+        <p>No entanto, para dar o próximo passo e vender <strong>Mentorias High Ticket</strong>, a imagem precisa acompanhar essa entrega. O objetivo desta proposta é criar a "roupa" profissional que a sua marca precisa para transmitir a mesma confiança que você transmite em sala de aula.</p>
+        
+        <div class="highlight-box">
+            <strong>🎯 Estratégia Adotada:</strong> Focaremos em estruturar a base. Antes de investir alto em vídeos ou site, precisamos garantir que você tenha uma <strong>Identidade Visual Forte</strong> e materiais de venda prontos para usar.
+        </div>
+    </div>
+
+    <!-- PACOTES -->
+    <div class="packages">
+        
+        <!-- PACOTE 1 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Opção 1: Plano de Ação</div>
+                <p style="font-size: 0.85rem; color: #64748b; margin: 0.5rem 0 0 0;">Estratégia Completa do Negócio</p>
+                <div class="card-price"><span>R$</span> 280</div>
+            </div>
+            <div class="card-body">
+                <p style="font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500; color: var(--text-dark);">
+                    Roadmap estratégico para escalar mentorias high-ticket
+                </p>
+                <ul class="benefits">
+                    <li>Nome Fantasia &amp; Branding</li>
+                    <li>Identidade Visual &amp; Logo</li>
+                    <li>Folder de Divulgação</li>
+                    <li>Estratégia Social Media</li>
+                    <li>Landing Page, VSL &amp; Vídeos</li>
+                    <li><strong>Acesso Hub "Jornada Imbatível"</strong> (90 dias)</li>
+                    <li><strong>Relatório em hub exclusivo projeto Despertar Voar</strong></li>
+                </ul>
+                <div style="margin-top: auto; padding-top: 1.25rem;">
+                    <p style="font-size: 0.8rem; color: #64748b; font-style: italic; margin: 0;">*Incluso: planos detalhados | Não incluso: execução de artes/design</p>
+                    <button class="btn-custom btn-outline">Escolher Plano de Ação</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PACOTE 2 (DESTACADO) -->
+        <div class="card featured">
+            <div class="tag-rec">⭐ RECOMENDADO PARA VOCÊ</div>
+            <div class="card-header">
+                <div class="card-title">Opção 2: Identidade &amp; Comercial</div>
+                <p style="font-size: 0.85rem; color: #64748b; margin: 0.5rem 0 0 0;">Marca Pronta + Ferramenta de Vendas</p>
+                <div class="card-price"><span>R$</span> 850</div>
+            </div>
+            <div class="card-body">
+                <p style="font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500;">
+                    A solução completa para elevar sua autoridade e vender mentorias.
+                </p>
+                <ul class="benefits">
+                    <li><strong>TUDO do Plano de Ação</strong> (Incluso)</li>
+                    <li><strong>Logo Profissional</strong> (Design Exclusivo)</li>
+                    <li><strong>Paleta de Cores e Fontes</strong> (Para profissionalização de marca)</li>
+                    <li><strong>Manual de Marca</strong> (Guia de Uso)</li>
+                    <li><strong>Folder de Vendas</strong> (com informações de folder enviado como modelo) <span class="new-badge">ESSENCIAL</span></li>
+                </ul>
+
+                <!-- TÁTICA DE PREÇO -->
+                <div class="value-box">
+                    <div class="vb-row"><span>Plano de Ação + ID Visual (Avulso)</span> <span>R$ 997</span></div>
+                    <div class="vb-row"><span>Diagramação Folder (Avulso)</span> <span>R$ 350</span></div>
+                    <div class="vb-total">
+                        <span>Valor Real:</span>
+                        <span style="text-decoration: line-through; color: #94a3b8;">R$ 1.347</span>
+                    </div>
+                    <span class="economy">Investimento Único: R$ 850,00</span>
+                </div>
+
+                <button class="btn-custom btn-primary">Quero Profissionalizar Minha Marca</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COMPARATIVO RÁPIDO -->
+    <div class="comparison-section">
+        <h3>O que você recebe?</h3>
+        <div style="overflow-x: auto;">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>Entregável</th>
+                        <th class="center">Plano de Ação</th>
+                        <th class="center" style="background:#fff7ed; color: #d97706;">Identidade &amp; Comercial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Estratégia Completa</strong></td>
+                        <td class="center check">✓</td>
+                        <td class="center check" style="background:#fffbf0;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Hub Online Exclusivo (90 dias)</td>
+                        <td class="center check">✓</td>
+                        <td class="center check" style="background:#fffbf0;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Identidade Visual (Logo)</strong></td>
+                        <td class="center dash">—</td>
+                        <td class="center check" style="background:#fffbf0;">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Manual de Marca (PDF)</td>
+                        <td class="center dash">—</td>
+                        <td class="center check" style="background:#fffbf0;">✓</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Material de Venda (Folder)</strong></td>
+                        <td class="center dash">—</td>
+                        <td class="center check" style="background:#fffbf0;">✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- RECOMENDAÇÃO ESTRATÉGICA -->
+    <div class="recommendation">
+        <h3>💡 Por que o Pacote 2 é a decisão segura?</h3>
+        <p>Ao fechar o <strong>Pacote Identidade &amp; Comercial</strong>, você tem TUDO do Plano de Ação (estratégias de Nome Fantasia, Identidade Visual, Folder, Social Media, Landing Page &amp; VSL) MAIS a execução profissional de cada um desses pontos.</p>
+        <p>Isso significa: você sai com um <strong>roadmap completo</strong> + <strong>marca pronta para usar</strong> + <strong>folder de vendas para enviar no WhatsApp</strong>. Tudo centralizado e documentado.</p>
+        <p><strong>📁 Hub "Jornada Imbatível":</strong> Acesso ilimitado ao repositório exclusivo do seu projeto onde toda a documentação, guidelines, assets, arquivos para download (logo em diferentes formatos, paleta de cores, fontes, templates) estarão organizados. Você terá tudo centralizado e pronto para ampliar sua presença digital nos próximos meses.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>A7 MARKETING CONSULTORIA</strong></p>
+        <p>Proposta válida por 10 dias.</p>
+        <p style="margin-top: 0.75rem; font-weight: 600; color: var(--primary-blue);">💳 Pagamento 99 Freelas</p>
+        <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 0.5rem;">Após pagamento, acesso a WhatsApp do Alexis</p>
+        
+        <!-- BOTÕES DE AÇÃO -->
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <a href="https://www.99freelas.com.br/messages/inbox/15791389" target="_blank" class="btn-custom" style="background: var(--primary-gold); color: var(--primary-blue); font-weight: 700; text-decoration: none;">
+                💬 Confirmar Pacote & Valor
+            </a>
+            <a href="hub_despertar_voar.html" class="btn-custom" style="background: var(--success); color: white; font-weight: 700; text-decoration: none;">
+                🔐 Acessar Hub "Jornada Imbatível"
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
